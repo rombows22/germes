@@ -318,7 +318,9 @@ nav a:hover{background-size:100% 2px}
 #lead p{margin:0 0 18px}
 #lead label{display:block;margin-bottom:14px;font-weight:500;font-size:16px}
 #lead input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px 16px;border:2px solid #9CC4F2;border-radius:14px;background:#EDF5FD;color:inherit;font:18px 'Golos Text',system-ui,sans-serif}
-#lead input:focus{outline:0;border-color:#1F55D6}
+#lead textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px 16px;border:2px solid #9CC4F2;border-radius:14px;background:#EDF5FD;color:inherit;font:18px/1.4 'Golos Text',system-ui,sans-serif;resize:vertical;min-height:104px}
+#lead textarea::placeholder{color:#4A5A86;opacity:1}
+#lead input:focus,#lead textarea:focus{outline:0;border-color:#1F55D6}
 #lead .yes{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.45}
 #lead .yes input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#1F55D6}
 #lead .trap{position:absolute;left:-9999px}
@@ -337,6 +339,7 @@ nav a:hover{background-size:100% 2px}
 <label>Имя<input name="name" autocomplete="name" maxlength="60" required></label>
 <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+7 777 000 00 00" required></label>
 <label>Почта, если удобнее писать туда<input name="mail" type="email" autocomplete="email" maxlength="100"></label>
+<label>О вашем бизнесе, по желанию<textarea name="about" rows="3" maxlength="600" placeholder="Чем занимаетесь, какие соцсети ведёте, что хочется автоматизировать"></textarea></label>
 <label class="trap" aria-hidden="true">Сайт<input name="site" tabindex="-1" autocomplete="off"></label>
 <label class="yes"><input name="ok" type="checkbox" required><span>Согласен на обработку данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
 <p class="err" role="alert"></p>
@@ -618,6 +621,6 @@ nav a:hover{background-size:100% 2px}
 </div>
 </div>
 </script>
-<script src="site.js?v=ccf6c4df"></script>
+<script src="site.js?v=770e7069"></script>
 </body>
 </html>

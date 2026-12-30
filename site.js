@@ -270,7 +270,7 @@ page.innerHTML = old.innerHTML;
 page.addEventListener('click', (e) => { const b = e.target.closest('[data-on]'); if (b) on[b.dataset.on]({ currentTarget: b, target: e.target }); });
 app.setRoot(page.firstElementChild);
 app.componentDidMount();
-// Заявка: имя, телефон, почта
+// Заявка: имя, телефон, почта, о бизнесе
 {
 const box = document.getElementById('lead'), form = box.querySelector('form'), err = box.querySelector('.err'), go = box.querySelector('.go'), done = box.querySelector('.done');
 const URL_ = 'https://script.google.com/macros/s/AKfycbzcw-JJ_viogvZYQ1OE-iGTpC1budfTazB4RSyTDxdh1_4PcQIY8gMiDbT9Jo9mT1s/exec';
@@ -286,7 +286,7 @@ if (f.mail.value && !f.mail.checkValidity()) return say('Проверьте по
 if (!f.ok.checked) return say('Поставьте галочку, без согласия принять заявку нельзя', f.ok);
 say(''); go.disabled = true; go.textContent = 'Отправляю';
 try {
-const r = await fetch(URL_, { method: 'POST', body: JSON.stringify({ lead: 1, name: f.name.value, phone: f.phone.value, mail: f.mail.value, site: f.site.value, ok: true }) });
+const r = await fetch(URL_, { method: 'POST', body: JSON.stringify({ lead: 1, name: f.name.value, phone: f.phone.value, mail: f.mail.value, about: f.about.value, site: f.site.value, ok: true }) });
 const o = await r.json();
 if (!o.ok) say(o.error || 'Не получилось отправить');
 else { form.reset(); form.hidden = true; done.hidden = false; done.querySelector('h2').focus(); }
