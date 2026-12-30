@@ -270,3 +270,27 @@ page.innerHTML = old.innerHTML;
 page.addEventListener('click', (e) => { const b = e.target.closest('[data-on]'); if (b) on[b.dataset.on]({ currentTarget: b, target: e.target }); });
 app.setRoot(page.firstElementChild);
 app.componentDidMount();
+// Заявка: имя, телефон, почта
+{
+const box = document.getElementById('lead'), form = box.querySelector('form'), err = box.querySelector('.err'), go = box.querySelector('.go'), done = box.querySelector('.done');
+const URL_ = 'https://script.google.com/macros/s/AKfycbzcw-JJ_viogvZYQ1OE-iGTpC1budfTazB4RSyTDxdh1_4PcQIY8gMiDbT9Jo9mT1s/exec';
+page.addEventListener('click', (e) => { if (e.target.closest('[data-lead]')) { done.hidden = true; form.hidden = false; err.textContent = ''; box.showModal(); form.elements.name.focus(); } });
+box.querySelector('.x').addEventListener('click', () => box.close());
+box.addEventListener('click', (e) => { if (e.target === box && (e.offsetX < 0 || e.offsetY < 0 || e.offsetX > box.offsetWidth || e.offsetY > box.offsetHeight)) box.close(); });
+form.addEventListener('submit', async (e) => {
+e.preventDefault();
+const f = form.elements, say = (t, el) => { err.textContent = t; if (el) el.focus(); };
+if (!f.name.value.trim()) return say('Напишите, как к вам обращаться', f.name);
+if (f.phone.value.replace(/\D/g, '').length < 10) return say('Проверьте номер телефона', f.phone);
+if (f.mail.value && !f.mail.checkValidity()) return say('Проверьте почту', f.mail);
+if (!f.ok.checked) return say('Поставьте галочку, без согласия принять заявку нельзя', f.ok);
+say(''); go.disabled = true; go.textContent = 'Отправляю';
+try {
+const r = await fetch(URL_, { method: 'POST', body: JSON.stringify({ lead: 1, name: f.name.value, phone: f.phone.value, mail: f.mail.value, site: f.site.value, ok: true }) });
+const o = await r.json();
+if (!o.ok) say(o.error || 'Не получилось отправить');
+else { form.reset(); form.hidden = true; done.hidden = false; done.querySelector('h2').focus(); }
+} catch (x) { say('Заявка не ушла. Проверьте интернет или напишите нам в Telegram'); }
+go.disabled = false; go.textContent = 'Отправить';
+});
+}
